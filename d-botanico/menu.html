@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Carta · Salvaje · Compendi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Italianno&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#1B1C1E;--void-soft:#22231f;
+  --moss:#5b6b48;--moss-deep:#3d4a30;
+  --brass:#b89968;--brass-bright:#d4b888;
+  --cream:#e8dcc4;--cream-soft:#cfc2a4;
+  --paper:#f1e6cc;--oxblood:#7a2a1c;
+  --line:rgba(232,220,196,.18);--line-strong:rgba(232,220,196,.4);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--void);overflow-x:hidden}
+body{overflow-x:hidden;max-width:100vw}
+body{font-family:'EB Garamond',Georgia,serif;font-size:17px;line-height:1.55;color:var(--cream);background:var(--void);font-feature-settings:"liga","onum","kern"}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.italianno{font-family:'Italianno',cursive}
+.tag{font-family:'Inter',sans-serif;font-size:.68rem;letter-spacing:.42em;text-transform:uppercase;font-weight:500;color:var(--brass)}
+.latin-line{font-family:'EB Garamond',serif;font-style:italic;font-weight:400;color:var(--brass);letter-spacing:.04em}
+/* HEADER */
+header{position:sticky;top:0;z-index:60;background:rgba(27,28,30,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.head-inner{max-width:1280px;margin:0 auto;padding:14px 36px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:32px}
+.head-left,.head-right{display:flex;align-items:center;gap:24px}
+.head-left{font-family:'Inter',sans-serif;font-size:.68rem;letter-spacing:.34em;text-transform:uppercase;font-weight:500;color:var(--cream-soft)}
+.head-left em{font-family:'EB Garamond',serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:.04em;color:var(--brass);font-size:.95rem}
+.brand{font-family:'EB Garamond',serif;font-weight:600;font-size:1.5rem;letter-spacing:.32em;text-align:center;color:var(--cream)}
+.brand small{display:block;font-family:'Italianno',cursive;font-size:1.05rem;letter-spacing:.04em;font-weight:400;color:var(--brass);margin-top:-2px;text-transform:none}
+.head-right{justify-self:end}
+.head-right a{font-family:'Inter',sans-serif;font-size:.68rem;letter-spacing:.32em;text-transform:uppercase;font-weight:500;color:var(--cream-soft)}
+.head-right a:hover{color:var(--brass)}
+.head-right a.book{border:1px solid var(--brass);padding:9px 18px;color:var(--brass);transition:all .25s ease}
+.head-right a.book:hover{background:var(--brass);color:var(--void)}
+nav.sub{border-top:1px solid var(--line);padding:10px 36px;display:flex;justify-content:center;gap:36px;font-family:'EB Garamond',serif;font-style:italic;font-size:.92rem;letter-spacing:.06em;color:var(--cream-soft)}
+nav.sub a:hover,nav.sub a.active{color:var(--brass)}
+/* HERO */
+.menu-hero{
+  padding:100px 36px 80px;text-align:center;border-bottom:1px solid var(--line);position:relative;
+}
+.menu-hero .top{font-family:'Inter',sans-serif;font-size:.68rem;letter-spacing:.42em;text-transform:uppercase;color:var(--brass);margin-bottom:32px}
+.menu-hero h1{
+  font-family:'EB Garamond',serif;font-style:italic;font-weight:400;
+  font-size:clamp(80px,13vw,200px);line-height:.85;letter-spacing:-.02em;color:var(--cream);
+}
+.menu-hero h1 .swash{font-family:'Italianno',cursive;font-style:normal;color:var(--brass);font-size:1.05em;display:inline-block}
+.menu-hero .deck{font-family:'EB Garamond',serif;font-style:italic;font-size:1.3rem;color:var(--brass);margin-top:18px;letter-spacing:.04em}
+.menu-hero-orn{display:flex;align-items:center;justify-content:center;gap:18px;color:var(--brass);max-width:680px;margin:48px auto 0}
+.menu-hero-orn::before,.menu-hero-orn::after{content:"";flex:1;height:1px;background:var(--line);max-width:200px}
+.menu-hero-orn span{font-family:'EB Garamond',serif;font-style:italic;font-size:1.1rem}
+.menu-hero .nota{
+  max-width:580px;margin:32px auto 0;
+  font-family:'EB Garamond',serif;font-style:italic;font-size:.98rem;
+  color:var(--cream-soft);opacity:.9;line-height:1.7;
+}
+/* CHAPTER SECTION */
+.chapter-section{
+  max-width:1100px;margin:0 auto;padding:80px 36px;border-bottom:1px solid var(--line);
+}
+.chapter-head{
+  display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:end;
+  margin-bottom:48px;padding-bottom:24px;border-bottom:1px solid var(--line);
+}
+.chapter-num{
+  font-family:'EB Garamond',serif;font-style:italic;font-weight:400;
+  font-size:5rem;line-height:.85;color:var(--brass);letter-spacing:-.03em;
+}
+.chapter-num small{display:block;font-family:'Inter',sans-serif;font-size:.66rem;letter-spacing:.42em;text-transform:uppercase;font-style:normal;color:var(--cream-soft);font-weight:500;margin-top:8px}
+.chapter-head h2{
+  font-family:'EB Garamond',serif;font-style:italic;font-weight:400;
+  font-size:clamp(40px,5.5vw,72px);line-height:.95;color:var(--cream);
+}
+.chapter-head h2 .swash{font-family:'Italianno',cursive;font-style:normal;color:var(--brass);font-size:1.1em;display:inline-block}
+.chapter-head .latin-line{font-family:'EB Garamond',serif;font-style:italic;color:var(--brass-bright);font-size:1.05rem;margin-top:8px;display:block}
+/* MENU LIST */
+.menu-list{display:flex;flex-direction:column}
+.dish-row{
+  display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:start;
+  padding:24px 0;border-bottom:1px solid var(--line);
+}
+.dish-row:last-child{border-bottom:0}
+.dish-row .icon{
+  width:42px;height:42px;color:var(--brass);flex-shrink:0;
+  border:1px solid var(--line);border-radius:50%;padding:8px;
+}
+.dish-row .icon svg{width:100%;height:100%;display:block}
+.dish-row h3{font-family:'EB Garamond',serif;font-weight:500;font-size:1.18rem;line-height:1.3;color:var(--cream);margin-bottom:4px}
+.dish-row h3 em{font-style:italic;font-weight:400;color:var(--brass-bright)}
+.dish-row p{font-family:'EB Garamond',serif;font-style:italic;font-size:.96rem;color:var(--cream-soft);line-height:1.55;max-width:62ch}
+.dish-row .price{
+  font-family:'EB Garamond',serif;font-weight:500;font-size:1.2rem;
+  color:var(--brass-bright);font-variant-numeric:lining-nums;white-space:nowrap;
+}
+/* DROP-CAP for first row of each section */
+.dish-row.featured h3{font-size:1.4rem}
+.dish-row.featured h3::first-letter{
+  font-style:italic;font-weight:600;color:var(--brass);font-size:1.4em;
+}
+/* PULL */
+.pullout{
+  padding:120px 36px;text-align:center;background:var(--void-soft);border-bottom:1px solid var(--line);
+  position:relative;
+}
+.pullout::before{
+  content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:80%;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);
+}
+.pullout blockquote{
+  font-family:'EB Garamond',serif;font-style:italic;font-weight:400;
+  font-size:clamp(24px,3.2vw,42px);line-height:1.3;color:var(--cream);
+  max-width:42ch;margin:0 auto;
+}
+.pullout blockquote em{color:var(--brass-bright);font-style:italic}
+.pullout cite{
+  display:block;margin-top:32px;font-family:'Italianno',cursive;font-style:normal;
+  font-size:1.8rem;color:var(--brass);
+}
+/* FOOTER */
+footer{padding:60px 36px 32px;background:var(--void);border-top:1px solid var(--line)}
+.foot-inner{max-width:1280px;margin:0 auto}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-bottom:36px;border-bottom:1px solid var(--line)}
+.foot-brand h3{font-family:'EB Garamond',serif;font-style:italic;font-weight:400;font-size:2.4rem;line-height:1;color:var(--cream)}
+.foot-brand .ital{font-family:'Italianno',cursive;font-size:1.4rem;color:var(--brass);margin-top:4px;display:block}
+.foot-brand p{font-family:'EB Garamond',serif;font-style:italic;font-size:.95rem;color:var(--cream-soft);margin-top:8px}
+footer h5{font-family:'Inter',sans-serif;font-weight:500;font-size:.66rem;letter-spacing:.42em;text-transform:uppercase;color:var(--brass);margin-bottom:14px}
+footer p,footer a{font-size:.95rem;line-height:1.7;display:block;color:var(--cream-soft)}
+footer a:hover{color:var(--brass)}
+.foot-bot{padding-top:24px;display:flex;justify-content:space-between;font-family:'EB Garamond',serif;font-style:italic;font-size:.92rem;color:var(--cream-soft)}
+@media (max-width:900px){
+  .head-inner{grid-template-columns:auto 1fr auto;gap:16px;padding:14px 20px}
+  .head-left{display:none}
+  .head-right a:not(.book){display:none}
+  nav.sub{flex-wrap:wrap;gap:18px;font-size:.85rem;padding:8px 20px}
+  .menu-hero,.chapter-section,.pullout,footer{padding-left:20px;padding-right:20px}
+  .menu-hero h1{font-size:80px}
+  .chapter-head{grid-template-columns:1fr;gap:16px}
+  .chapter-num{font-size:3.5rem}
+  .dish-row{grid-template-columns:auto 1fr;gap:16px}
+  .dish-row .price{grid-column:1/-1;text-align:right;margin-top:4px}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .foot-bot{flex-direction:column;gap:8px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-inner">
+    <div class="head-left"><span>Compendi</span><em>n.º II</em><span>MMXXVI</span></div>
+    <div class="brand">SALVAJE<small>by Iban Martinez</small></div>
+    <div class="head-right">
+      <a href="index.html">Inici</a>
+      <a href="index.html#invite" class="book">Reservar</a>
+    </div>
+  </div>
+  <nav class="sub">
+    <a href="index.html#prologemena">Prolegomena</a>
+    <a href="index.html#bestiari">Bestiari</a>
+    <a href="menu.html" class="active">La Carta</a>
+    <a href="index.html#chef">El xef</a>
+    <a href="index.html#invite">Convidem-vos</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="menu-hero">
+  <div class="top">— Liber primus · Cuina silvestre —</div>
+  <h1><em>La C</em><span class="swash">ar</span><em>ta</em></h1>
+  <div class="deck">— Compendium de la temporada · Primavera MMXXVI —</div>
+  <div class="menu-hero-orn">
+    <span>✦ ✦ ✦</span>
+  </div>
+  <p class="nota">
+    Tots els plats poden contenir traces d'al·lèrgens. Si tens alguna intolerància, fes-nos-ho saber.<br>
+    <em>Todos los platos pueden contener trazas de alérgenos. La carta cambia con las estaciones.</em>
+  </p>
+</section>
+
+<!-- I. TAPES -->
+<section class="chapter-section">
+  <header class="chapter-head">
+    <div class="chapter-num">I.<small>Capitulum primum</small></div>
+    <div>
+      <h2>Tapes <span class="swash">&amp;</span> aperitius</h2>
+      <span class="latin-line">— Per a començar —</span>
+    </div>
+  </header>
+  <div class="menu-list">
+    <div class="dish-row featured">
+      <div class="icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.2" stroke-linecap="round"><circle cx="12" cy="12" r="6"/><path d="M9,11 L11,13 L15,9" stroke-width="1"/></svg></div>
+      <div><h3>Croquetes del xef <em>/ Croquetas del chef</em></h3><p>De la casa, fregides al moment.</p></div>
+      <span class="price">3,00€/u</span>
+    </div>
+    <div class="dish-row">
+      <div class="icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.2"><circle cx="8" cy="14" r="4"/><circle cx="16" cy="10" r="4"/><circle cx="14" cy="16" r="3"/></svg></div>
+      <div><h3>Bunyols de botifarra negra <em>/ Buñuelos</em></h3><p>Cruixents per fora, fonents per dins.</p></div>
+      <span class="price">3,00€/u</span>
+    </div>
+    <div class="dish-row">
+      <div class="icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.2"><circle cx="12" cy="12" r="5"/><path d="M9,9 L15,15 M15,9 L9,15" stroke-width=".8" opacity=".6"/></svg></div>
+      <div><h3>Bombes de cabirol <em>/ Bombas de corzo</em></h3><p>Carn de cabirol, panko, aire.</p></div>
+      <span class="price">3,00€/u</span>
+    </div>
+    <div class="dish-row">
+      <div class="icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.2"><path d="M5,12 Q5,8 9,8 L15,8 Q19,8 19,12 L19,14 Q19,17 15,17 L9,17 Q5,17 5,14 Z"/><path d="M7,11 L17,11 M7,14 L17,14" opacity=".5"/></svg></div>
+      <div><h3>Rostes <em>/ Torreznos</em></h3><p>Cruixent inigualable.</p></div>
+      <span class="price">7,00€</span>
+    </div>
+    <div class="dish-row">
+      <div class="icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.2"><circle cx="9" cy="10" r="3"/><circle cx="14" cy="14" r="3.5"/><circle cx="17" cy="9" r="2.5"/></svg></div>
+      <div><h3>Patates salvatges <em>/ Patatas salvajes</em></h3><p>Les nostres. La recepta és secreta.</p></div>
+      <span class="price">7,00€</span>
+    </div>
+  </div>
+</section>
+
+<!-- II. ENTRANTS -->
+<section class="chapter-section">
+  <header class="chapter-head">
+    <div class="chapter-num">II.<small>Capitulum secundum</small></div>
+    <div>
+      <h2>Entrants <span class="swash">de</span> la casa</h2>
+      <span class="latin-line">— Per a compartir —</span>
+    </div>
+  </header>
+  <div class="menu-list">
+    <div class="dish-row featured">
+      <div class="icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.2"><path d="M12,4 Q9,8 9,12 Q9,16 12,20 Q15,16 15,12 Q15,8 12,4 Z"/><path d="M12,4 L12,20" stroke-width=".6" opacity=".5"/></svg></div>
+      <div><h3>Amanida de tomàquet, pruna a la brasa, ruca i burrata</h3><p>Tomàquet de l'horta, pruna a la brasa, ruca i burrata.</p></div>
+      <span class="price">16,50€</span>
+    </div>
+    <div class="dish-row">
+      <div class="icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.2"><path d="M6,18 Q6,10 12,10 Q18,10 18,18"/><circle cx="12" cy="14" r="3"/><path d="M12,4 L12,10 M9,7 L15,7" opacity=".7"/></svg></div>
+      <div><h3>Cargols de la meva àvia <em>/ Caracoles</em></h3><p>Recepta de la padrina, llarg ofegat, all i guindilla.</p></div>
+      <span class="price">18,00€</span>
+    </div>
+    <div class="dish-row">
+      <div class="icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.2"><circle cx="9" cy="11" r="3.5"/><circle cx="15" cy="13" r="3"/><circle cx="9" cy="11" r="1" fill="currentColor"/></svg></div>
+      <div><h3>Ous ferrats amb patates i foie micuit</h3><p>Ous fregits, patates de l'horta i foie micuit.</p></div>
+      <span class="price">18,00€</span>
+    </div>
+    <div class="dish-row">
+      <div class="icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.2"><path d="M12,3 L12,21 M12,8 Q9,9 8,12 M12,12 Q15,11 16,9 M12,16 Q9,15 8,18"/></svg></div>
+      <div><h3>Crema d'espàrrecs verds D.O Gandesa</h3><p>Tomàquets confitats, truita del Pirineu fumada i burrata.</p></div>
+      <span class="price">19,00€</span>
+    </div>
+    <div class="dish-row">
+      <div class="icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.2"><path d="M12,4 Q8,6 8,10 Q8,14 12,16 Q16,14 16,10 Q16,6 12,4 Z"/><path d="M12,16 L12,20 M10,18 L14,18"/></svg></div>
+      <div><h3>Amanida de perdiu escabetxada, bolets, parmesà</h3><p>Perdiu escabetxada amb bolets de tardor i encenalls de parmesà.</p></div>
+      <span class="price">19,50€</span>
+    </div>
+  </div>
+</section>
+
+<!-- PULLOUT -->
+<section class="pullout">
+  <blockquote>"De silva ad <em>mensam</em> — del bosc a la taula, sense res entremig."</blockquote>
+  <cite>— Iban Martínez</cite>
+</section>
+
+<!-- III. PLATS -->
+<section class="chapter-section">
+  <header class="chapter-head">
+    <div class="chapter-num">III.<small>Capitulum tertium</small></div>
+    <div>
+      <h2>Plats <span class="swash">principals</span></h2>
+      <span class="latin-line">— Foc &amp; territori —</span>
+    </div>
+  </header>
+  <div class="menu-list">
+    <div class="dish-row featured">
+      <div class="icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.2"><circle cx="12" cy="12" r="7"/><path d="M8,12 Q12,8 16,12 Q12,16 8,12" opacity=".6"/></svg></div>
+      <div><h3>Risotto d'espàrrecs verds D.O Gandesa</h3><p>Carbassa i pernil ibèric.</p></div>
+      <span class="price">18,50€</span>
+    </div>
+    <div class="dish-row">
+      <div class="icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.2"><path d="M5,14 Q5,9 12,9 Q19,9 19,14 Q19,17 12,17 Q5,17 5,14 Z"/><path d="M8,12 L10,14 M12,11 L14,13 M15,12 L17,14" opacity=".7"/></svg></div>
+      <div><h3>Steak tàrtar de vedella del Pallars</h3><p>Vedella autòctona del Pallars, preparat a taula.</p></div>
+      <span class="price">19,00€</span>
+    </div>
+    <div class="dish-row">
+      <div class="icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.2"><path d="M7,10 Q7,6 11,6 L13,6 Q17,6 17,10 L17,16 Q17,19 13,19 L11,19 Q7,19 7,16 Z"/><path d="M9,10 L15,10" opacity=".5"/></svg></div>
+      <div><h3>Costelletes de cabirol arrebossades</h3><p>Xuletes petites, panades, fregides.</p></div>
+      <span class="price">19,50€</span>
+    </div>
+    <div class="dish-row">
+      <div class="icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.2"><circle cx="9" cy="10" r="2"/><circle cx="15" cy="10" r="2"/><circle cx="12" cy="14" r="2"/><circle cx="9" cy="18" r="2"/><circle cx="15" cy="18" r="2"/></svg></div>
+      <div><h3>Raviolis de conill de monte, salsa burre blanc</h3><p>Pasta fresca, conill de monte, mantega muntada amb vi blanc.</p></div>
+      <span class="price">19,50€</span>
+    </div>
+    <div class="dish-row">
+      <div class="icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.2"><circle cx="8" cy="13" r="3"/><circle cx="14" cy="11" r="3"/><circle cx="16" cy="16" r="2.5"/></svg></div>
+      <div><h3>Mandonguilles de cabirol amb castanyes</h3><p>Castanyes, rossinyols, salsa de garnatxa negra D.O. Terra Alta.</p></div>
+      <span class="price">19,50€</span>
+    </div>
+    <div class="dish-row">
+      <div class="icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.2"><path d="M6,12 Q6,7 12,7 Q18,7 18,12 Q18,17 12,17 Q6,17 6,12 Z"/><path d="M9,10 Q12,12 15,10 M9,14 Q12,12 15,14" opacity=".6"/></svg></div>
+      <div><h3>Cadira d'íbex 48h, salsa d'Oporto i xocolata</h3><p>Cuita 48 hores a baixa temperatura. Salsa d'Oporto i xocolata.</p></div>
+      <span class="price">20,00€</span>
+    </div>
+    <div class="dish-row">
+      <div class="icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.2"><path d="M5,12 Q5,8 9,8 L17,8 Q19,8 19,11 L19,13 Q19,16 17,16 L9,16 Q5,16 5,12 Z"/></svg></div>
+      <div><h3>Jarret de cabirol, salsa de Porto</h3><p>Cuit a baixa temperatura.</p></div>
+      <span class="price">20,00€</span>
+    </div>
+    <div class="dish-row">
+      <div class="icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.2"><path d="M4,12 Q4,8 12,7 Q20,8 20,12 Q20,16 12,17 Q4,16 4,12 Z"/><circle cx="8" cy="12" r="1" fill="currentColor"/></svg></div>
+      <div><h3>Calamars de potera farcits</h3><p>Calamars de potera, farcits.</p></div>
+      <span class="price">20,50€</span>
+    </div>
+    <div class="dish-row">
+      <div class="icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.2"><path d="M8,8 L8,16 M12,7 L12,17 M16,8 L16,16 M6,8 Q12,4 18,8"/></svg></div>
+      <div><h3>Peus de porc farcits de gamba</h3><p>Peus de porc desossats i farcits.</p></div>
+      <span class="price">21,50€</span>
+    </div>
+    <div class="dish-row">
+      <div class="icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.2"><path d="M3,14 Q8,10 12,12 Q16,14 21,12 Q19,17 12,17 Q5,17 3,14 Z"/><circle cx="6" cy="13" r=".8" fill="currentColor"/></svg></div>
+      <div><h3>Suquet de rap i gambes</h3><p>Caldereta marinera tradicional.</p></div>
+      <span class="price">22,50€</span>
+    </div>
+    <div class="dish-row">
+      <div class="icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.2"><path d="M5,14 Q5,9 12,9 Q19,9 19,14 Q19,17 12,17 Q5,17 5,14 Z"/><circle cx="9" cy="13" r="1.2" fill="currentColor"/><circle cx="15" cy="13" r="1.2" fill="currentColor"/></svg></div>
+      <div><h3>Tournedó de cabirol, parmentier de patata trufada</h3><p>Salsa fricandó de la casa.</p></div>
+      <span class="price">22,50€</span>
+    </div>
+    <div class="dish-row">
+      <div class="icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.2"><path d="M6,11 Q6,7 12,7 Q18,7 18,11 L18,15 Q18,18 12,18 Q6,18 6,15 Z"/><path d="M8,11 L8,15 M16,11 L16,15" opacity=".5"/></svg></div>
+      <div><h3>Filet de poltre del Pallars</h3><p>Salsa de bolets de temporada.</p></div>
+      <span class="price">24,00€</span>
+    </div>
+    <div class="dish-row" style="background:rgba(184,153,104,.05);padding:32px 28px;margin-top:16px;border-top:1px solid var(--brass);border-bottom:1px solid var(--brass)">
+      <div class="icon" style="border-color:var(--brass)"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.2"><path d="M4,11 Q4,7 12,7 Q20,7 20,11 L20,15 Q20,19 12,19 Q4,19 4,15 Z"/><path d="M7,11 L7,15 M12,9 L12,17 M17,11 L17,15" opacity=".6"/></svg></div>
+      <div><h3 style="color:var(--brass-bright)">Xuleta de vaca madurada · 60 dies</h3><p>Maduració a la pedra. <em>Per compartir · 1 kg aproximadament.</em></p></div>
+      <span class="price" style="font-size:1.5rem">65,00€</span>
+    </div>
+  </div>
+</section>
+
+<!-- IV. POSTRES -->
+<section class="chapter-section">
+  <header class="chapter-head">
+    <div class="chapter-num">IV.<small>Capitulum quartum</small></div>
+    <div>
+      <h2>Postres <span class="swash">de</span> la casa</h2>
+      <span class="latin-line">— Per a acabar —</span>
+    </div>
+  </header>
+  <div class="menu-list">
+    <div class="dish-row featured">
+      <div class="icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.2"><path d="M6,16 Q6,10 12,10 Q18,10 18,16 Z"/><path d="M9,16 L9,19 M15,16 L15,19"/></svg></div>
+      <div><h3>Lo Gandesà</h3><p>Gelat de torró amb mistela i pols de galleta.</p></div>
+      <span class="price">6,00€</span>
+    </div>
+    <div class="dish-row">
+      <div class="icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.2"><circle cx="12" cy="12" r="6"/><path d="M9,12 L15,12 M12,9 L12,15"/></svg></div>
+      <div><h3>La fabiola de la padrina</h3><p>Galetes banyades amb cafè, merenga i coco ratllat.</p></div>
+      <span class="price">6,00€</span>
+    </div>
+    <div class="dish-row">
+      <div class="icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.2"><path d="M12,4 Q8,8 8,12 Q8,16 12,20 Q16,16 16,12 Q16,8 12,4 Z"/></svg></div>
+      <div><h3>Sorbet de verdures i cítrics</h3><p>By Sandro Desii. Refrescant, herbaci.</p></div>
+      <span class="price">6,00€</span>
+    </div>
+    <div class="dish-row">
+      <div class="icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.2"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="3" fill="currentColor" opacity=".4"/></svg></div>
+      <div><h3>Coulant de xocolata <em>(10')</em></h3><p>Pastís de xocolata negra amb interior cremós, servit calent.</p></div>
+      <span class="price">6,50€</span>
+    </div>
+    <div class="dish-row">
+      <div class="icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.2"><path d="M5,14 Q5,9 12,9 Q19,9 19,14 L19,16 Q19,18 12,18 Q5,18 5,16 Z"/><path d="M8,11 L16,11" opacity=".5"/></svg></div>
+      <div><h3>Torradetes de Santa Teresa <em>/ Torrijas</em></h3><p>Briox infusionat amb cítrics, caramel·litzat. Amb gelat de torró.</p></div>
+      <span class="price">7,00€</span>
+    </div>
+    <div class="dish-row">
+      <div class="icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.2"><circle cx="12" cy="12" r="7"/><path d="M9,9 L15,15 M15,9 L9,15" opacity=".4"/></svg></div>
+      <div><h3>Crema catalana de llet de cabra km0</h3><p>Infusionada amb romaní i farigola.</p></div>
+      <span class="price">7,00€</span>
+    </div>
+    <div class="dish-row">
+      <div class="icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.2"><path d="M5,14 Q5,9 12,9 Q19,9 19,14 L19,16 Q19,18 12,18 Q5,18 5,16 Z"/><path d="M8,12 L16,12" opacity=".5"/></svg></div>
+      <div><h3>Lemon pie clàssic</h3><p>Base de sablé, curd de llimona, merenga cremat.</p></div>
+      <span class="price">7,00€</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <h3><em>Salvaje</em></h3>
+        <span class="ital">— compendi —</span>
+        <p>Cuina silvestre · Gandesa · D.O. Terra Alta</p>
+      </div>
+      <div>
+        <h5>Adreça</h5>
+        <p>C/ Sant Miquel, 68<br>43780 Gandesa<br>Tarragona</p>
+      </div>
+      <div>
+        <h5>Horari</h5>
+        <p>Dimecres — Diumenge<br>13:00 — 16:00<br>20:30 — 23:00</p>
+      </div>
+      <div>
+        <h5>Contacte</h5>
+        <a href="tel:+34646583444">+34 646 58 34 44</a>
+        <a href="mailto:Saraauba@hotmail.com">Saraauba@hotmail.com</a>
+        <a href="#">Instagram</a>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© MMXXVI Salvaje · Iban Martínez</span>
+      <span><em>De silva ad mensam</em></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salvaje · Propuestas de diseño</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bone:#f5efe2;--ink:#1a1714;--rust:#b3552c;
+  --line:rgba(26,23,20,.18);
+  --dark-bg:#1B1C1E;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  font-size:16px;line-height:1.6;color:var(--ink);background:var(--bone);
+  background-image:radial-gradient(at 20% 20%,rgba(217,195,154,.4),transparent 50%);
+  min-height:100vh;
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+.intro{
+  max-width:1240px;margin:0 auto;padding:80px 36px 40px;
+  display:grid;grid-template-columns:1.2fr 2fr;gap:60px;align-items:end;
+  border-bottom:1px solid var(--line);
+}
+.intro .label{font-family:'Inter',sans-serif;font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--rust);font-weight:500;margin-bottom:18px}
+.intro h1{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(48px,6vw,90px);line-height:.95;letter-spacing:-.02em}
+.intro h1 em{font-style:italic;color:var(--rust)}
+.intro p{max-width:48ch;font-family:'Fraunces',serif;font-weight:300;font-size:1.18rem;line-height:1.5}
+.intro p strong{color:var(--rust);font-weight:500}
+.client-note{
+  max-width:1240px;margin:32px auto 0;padding:0 36px;
+  font-size:.92rem;color:rgba(26,23,20,.7);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;
+}
+.client-note span{font-family:'Inter',sans-serif;letter-spacing:.04em}
+.group{
+  max-width:1240px;margin:0 auto;padding:64px 36px 0;
+}
+.group-head{
+  display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:end;
+  border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:28px;
+}
+.group-head .num{font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:2.2rem;line-height:1;color:var(--rust)}
+.group-head h2{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(28px,3.2vw,42px);line-height:1;letter-spacing:-.01em}
+.group-head h2 em{font-style:italic;color:var(--rust)}
+.group-head .meta{font-family:'Inter',sans-serif;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(26,23,20,.6);font-weight:500;text-align:right}
+.cards{
+  display:grid;gap:32px;padding-bottom:32px;
+  grid-template-columns:repeat(2,1fr);
+}
+.cards.two{grid-template-columns:repeat(2,1fr);max-width:880px}
+.group:first-of-type{padding-top:80px}
+.card{
+  position:relative;display:flex;flex-direction:column;
+  background:#fff;border:1px solid var(--line);overflow:hidden;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease;
+}
+.card.dark{background:var(--dark-bg);border-color:rgba(255,255,255,.12);color:#e6dfd0}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -20px rgba(0,0,0,.18)}
+.card-frame{aspect-ratio:4/5;overflow:hidden;position:relative;background:#000}
+.card-frame iframe{
+  position:absolute;top:0;left:0;
+  width:200%;height:200%;
+  transform:scale(.5);transform-origin:top left;
+  border:0;pointer-events:none;
+}
+.card-frame::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(to bottom,transparent 60%,rgba(0,0,0,.05));
+  pointer-events:none;
+}
+.card-info{padding:24px 24px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card-info .num{font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:.88rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rust)}
+.card.dark .card-info .num{color:#c4a060}
+.card-info h2{font-family:'Fraunces',serif;font-weight:400;font-size:1.55rem;line-height:1.05;letter-spacing:-.005em}
+.card-info h2 em{font-style:italic;color:var(--rust)}
+.card.dark .card-info h2{color:#e6dfd0}
+.card.dark .card-info h2 em{color:#c4a060}
+.card-info p{font-size:.88rem;color:rgba(26,23,20,.75);line-height:1.5}
+.card.dark .card-info p{color:rgba(230,223,208,.7)}
+.card-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.card-tags span{font-family:'Inter',sans-serif;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;background:rgba(26,23,20,.06);padding:5px 9px;border-radius:99px}
+.card.dark .card-tags span{background:rgba(230,223,208,.08);color:#cfc2a4}
+.card.recommended{border-color:var(--rust)}
+.card.dark.recommended{border-color:#c4a060}
+.badge{position:absolute;top:12px;right:12px;background:var(--rust);color:var(--bone);font-family:'Inter',sans-serif;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;padding:5px 10px;border-radius:99px;z-index:2}
+.card.dark .badge{background:#c4a060;color:var(--dark-bg)}
+.card-actions{display:flex;gap:6px;padding:0 24px 24px}
+.btn{
+  flex:1;text-align:center;font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;
+  padding:12px 12px;border:1px solid var(--ink);transition:all .25s;
+}
+.btn:hover{background:var(--ink);color:var(--bone)}
+.btn-primary{background:var(--ink);color:var(--bone)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust)}
+.card.dark .btn{border-color:rgba(230,223,208,.4);color:#e6dfd0}
+.card.dark .btn:hover{background:#e6dfd0;color:var(--dark-bg)}
+.card.dark .btn-primary{background:#c4a060;border-color:#c4a060;color:var(--dark-bg)}
+.card.dark .btn-primary:hover{background:#e6dfd0;border-color:#e6dfd0}
+footer{
+  border-top:1px solid var(--line);padding:32px 36px;margin-top:48px;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;
+  font-size:.82rem;color:rgba(26,23,20,.6);max-width:1240px;margin-left:auto;margin-right:auto;
+}
+@media (max-width:1100px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .cards.two{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:768px){
+  .card-frame{aspect-ratio:9/16}
+  .card-frame iframe{width:100%;height:100%;transform:none}
+}
+@media (max-width:700px){
+  .client-note,.group,footer{padding-left:20px;padding-right:20px}
+  .cards,.cards.two{grid-template-columns:1fr;gap:24px}
+  .group-head{grid-template-columns:1fr;gap:8px}
+  .group-head .meta{text-align:left}
+  .group:first-of-type{padding-top:48px}
+}
+</style>
+</head>
+<body>
+
+<!-- LIGHT GROUP -->
+<section class="group">
+  <header class="group-head">
+    <span class="num">I.</span>
+    <h2>Estilo <em>claro</em></h2>
+    <span class="meta">2 direcciones · Fondo crema</span>
+  </header>
+  <div class="cards two">
+
+    <article class="card">
+      <div class="card-frame">
+        <iframe src="a-editorial/index.html" loading="lazy" scrolling="no" title="Direction A"></iframe>
+      </div>
+      <div class="card-info">
+        <span class="num">— Dirección A · Editorial</span>
+        <h2>Editorial<em>.</em></h2>
+        <p>Como una revista de gastronomía. Bodoni, columnas de prensa, fotografía protagonista. Refinado, atemporal, narrativo.</p>
+        <div class="card-tags"><span>Magazine</span><span>Bodoni</span><span>Ivory + Rust</span></div>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="a-editorial/index.html">Inicio →</a>
+        <a class="btn" href="a-editorial/menu.html">Carta →</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-frame">
+        <iframe src="b-tierra/index.html" loading="lazy" scrolling="no" title="Direction B"></iframe>
+      </div>
+      <div class="card-info">
+        <span class="num">— Dirección B · Tierra</span>
+        <h2>Tierra<em>.</em></h2>
+        <p>Continúa el lenguaje visual de la carta impresa que ya tenéis: papel, tintas cálidas, rotulación a mano, ilustraciones. Cálido, auténtico.</p>
+        <div class="card-tags"><span>Cálido</span><span>Hand-script</span><span>Charcoal + Sienna</span></div>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="b-tierra/index.html">Inicio →</a>
+        <a class="btn" href="b-tierra/menu.html">Carta →</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- DARK GROUP -->
+<section class="group">
+  <header class="group-head">
+    <span class="num">II.</span>
+    <h2>Estilo <em>oscuro</em> · #1B1C1E</h2>
+    <span class="meta">4 direcciones · Mismo fondo, cuatro tonos</span>
+  </header>
+  <div class="cards">
+
+    <article class="card dark">
+      <div class="card-frame">
+        <iframe src="c-cinematic/index.html" loading="lazy" scrolling="no" title="Direction C"></iframe>
+      </div>
+      <div class="card-info">
+        <span class="num">— Dirección C · Cinematic</span>
+        <h2>Cinematic<em>.</em></h2>
+        <p>Modo oscuro, fotografía a sangre, tipografía condensada, naranja fuego. Sensación de cine, fuerte y diferencial.</p>
+        <div class="card-tags"><span>Dark Mode</span><span>Anton</span><span>Charcoal + Flame</span></div>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="c-cinematic/index.html">Inicio →</a>
+        <a class="btn" href="c-cinematic/menu.html">Carta →</a>
+      </div>
+    </article>
+
+    <article class="card dark">
+      <div class="card-frame">
+        <iframe src="d-botanico/index.html" loading="lazy" scrolling="no" title="Direction D"></iframe>
+      </div>
+      <div class="card-info">
+        <span class="num">— Dirección D · Botánico</span>
+        <h2>Botánico<em>.</em></h2>
+        <p>Como un compendio de naturalista del XIX. Garamond italic, ilustraciones grabadas, latín, latón viejo. Erudito y cálido a la vez.</p>
+        <div class="card-tags"><span>Naturalista</span><span>Garamond</span><span>Brass + Cream</span></div>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="d-botanico/index.html">Inicio →</a>
+        <a class="btn" href="d-botanico/menu.html">Carta →</a>
+      </div>
+    </article>
+
+    <article class="card dark">
+      <div class="card-frame">
+        <iframe src="e-silent/index.html" loading="lazy" scrolling="no" title="Direction E"></iframe>
+      </div>
+      <div class="card-info">
+        <span class="num">— Dirección E · Silent</span>
+        <h2>Silent Luxury<em>.</em></h2>
+        <p>Modo oscuro casi vacío. Italic enorme, mucho aire, oro como acento mínimo. La calma de una sala con una sola vela.</p>
+        <div class="card-tags"><span>Minimal</span><span>Italiana</span><span>Bone + Gold</span></div>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="e-silent/index.html">Inicio →</a>
+        <a class="btn" href="e-silent/menu.html">Carta →</a>
+      </div>
+    </article>
+
+    <article class="card dark">
+      <div class="card-frame">
+        <iframe src="f-topografico/index.html" loading="lazy" scrolling="no" title="Direction F"></iframe>
+      </div>
+      <div class="card-info">
+        <span class="num">— Dirección F · Topográfico</span>
+        <h2>Topográfico<em>.</em></h2>
+        <p>Cartografía y datos de campo: coordenadas, altitudes, líneas de nivel. Tipografía mono &amp; grotesca, ámbar como acento. Técnico y diferencial.</p>
+        <div class="card-tags"><span>Cartografía</span><span>Mono + Archivo</span><span>Chalk + Amber</span></div>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="f-topografico/index.html">Inicio →</a>
+        <a class="btn" href="f-topografico/menu.html">Carta →</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<footer>
+  <span>Salvaje · Cocina de caza · Gandesa</span>
+  <span>6 borradores · 2 claros · 4 oscuros</span>
+</footer>
+
+</body>
+</html>

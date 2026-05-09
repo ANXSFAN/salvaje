@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salvaje · Editorial · Cocina de caza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Italiana&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0e0d0c;
+  --paper:#f3ede4;
+  --warm:#e9e0d1;
+  --rust:#a93a1c;
+  --rust-dim:#7a2a13;
+  --line:rgba(14,13,12,.22);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{overflow-x:hidden;max-width:100vw}
+body{
+  font-family:'Newsreader',Georgia,serif;
+  font-size:17px;line-height:1.55;color:var(--ink);background:var(--paper);
+  font-feature-settings:"liga","onum","kern";
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.bodoni{font-family:'Bodoni Moda',serif;font-feature-settings:"ss01","liga"}
+.italiana{font-family:'Italiana',serif}
+.label{font-family:'Bodoni Moda',serif;font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;font-weight:500}
+.rule{height:1px;background:var(--ink);border:0}
+.hairline{height:1px;background:var(--line);border:0}
+/* HEADER */
+header{
+  position:sticky;top:0;z-index:100;background:var(--paper);
+  border-bottom:1px solid var(--ink);
+}
+.head-inner{
+  max-width:1400px;margin:0 auto;padding:14px 32px;
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:32px;
+}
+.issue{font-family:'Bodoni Moda',serif;font-size:.72rem;letter-spacing:.32em;text-transform:uppercase}
+.issue em{font-style:italic;font-weight:300;text-transform:none;letter-spacing:.12em}
+.brand{font-family:'Bodoni Moda',serif;font-weight:900;font-size:1.6rem;letter-spacing:.08em;text-align:center}
+.head-right{display:flex;justify-self:end;gap:24px;align-items:center}
+.head-right a{font-family:'Bodoni Moda',serif;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;font-weight:500}
+.head-right a.book{border:1px solid var(--ink);padding:9px 18px;background:var(--ink);color:var(--paper);transition:all .25s}
+.head-right a.book:hover{background:var(--rust);border-color:var(--rust)}
+nav.sub{
+  max-width:1400px;margin:0 auto;padding:10px 32px;
+  display:flex;justify-content:center;gap:48px;
+  border-top:1px solid var(--line);
+}
+nav.sub a{font-family:'Bodoni Moda',serif;font-size:.7rem;letter-spacing:.34em;text-transform:uppercase;font-weight:500;opacity:.85}
+nav.sub a:hover{color:var(--rust)}
+/* COVER */
+.cover{
+  max-width:1400px;margin:0 auto;padding:60px 32px 100px;
+  display:grid;grid-template-columns:1fr 1.3fr;gap:80px;align-items:start;
+}
+.cover-meta{padding-top:80px}
+.cover-no{font-family:'Bodoni Moda',serif;font-size:9rem;font-weight:300;line-height:.85;letter-spacing:-.04em;color:var(--rust);font-style:italic}
+.cover-meta .label{margin:32px 0 16px;color:var(--rust)}
+.cover-meta blockquote{font-family:'Newsreader',serif;font-style:italic;font-weight:300;font-size:1.5rem;line-height:1.4;max-width:32ch;border-left:0;color:var(--ink)}
+.cover-meta cite{display:block;margin-top:20px;font-family:'Bodoni Moda',serif;font-style:normal;font-size:.78rem;letter-spacing:.28em;text-transform:uppercase}
+.cover-headline{position:relative}
+.cover-headline h1{
+  font-family:'Bodoni Moda',serif;font-weight:300;font-style:italic;
+  font-size:clamp(80px,10vw,180px);line-height:.85;letter-spacing:-.045em;
+  color:var(--ink);margin-bottom:8px;
+}
+.cover-headline h1 strong{font-weight:900;font-style:normal;display:inline-block;color:var(--rust)}
+.cover-headline .deck{font-family:'Italiana',serif;font-size:clamp(20px,2.4vw,32px);line-height:1.3;letter-spacing:.02em;color:var(--ink);max-width:24ch;margin-top:16px}
+.cover-img{margin-top:40px;aspect-ratio:5/4;overflow:hidden;background:var(--ink);position:relative}
+.cover-img img{width:100%;height:100%;object-fit:cover;filter:contrast(1.05)}
+.cover-img-cap{
+  position:absolute;bottom:14px;left:14px;
+  font-family:'Bodoni Moda',serif;font-size:.66rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--paper);background:rgba(14,13,12,.6);padding:6px 12px;
+}
+/* MASTHEAD STRIP */
+.strip{
+  border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);
+  padding:14px 32px;display:flex;justify-content:space-between;
+  font-family:'Bodoni Moda',serif;font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;
+}
+.strip .pulse{color:var(--rust);animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.4}}
+/* FEATURE STORY */
+.feature{
+  max-width:1400px;margin:0 auto;padding:120px 32px;
+  display:grid;grid-template-columns:1fr 2fr;gap:80px;
+}
+.feature-side{position:sticky;top:120px;align-self:start}
+.feature-side .label{margin-bottom:20px;color:var(--rust)}
+.feature-side h2{font-family:'Bodoni Moda',serif;font-weight:300;font-size:clamp(36px,4vw,56px);line-height:1;letter-spacing:-.02em;margin-bottom:16px}
+.feature-side h2 em{font-style:italic;color:var(--rust)}
+.feature-side .byline{font-family:'Bodoni Moda',serif;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;border-top:1px solid var(--ink);padding-top:18px;margin-top:32px}
+.feature-body{column-count:2;column-gap:48px;column-rule:1px solid var(--line)}
+.feature-body p{font-size:1.06rem;margin-bottom:1.3em;text-align:justify;hyphens:auto;break-inside:avoid-column}
+.feature-body p:first-child{column-span:all;margin-bottom:1.5em;font-family:'Italiana',serif;font-size:1.5rem;line-height:1.4;text-align:left}
+.feature-body p:nth-child(2)::first-letter{
+  font-family:'Bodoni Moda',serif;font-style:italic;font-weight:300;
+  font-size:5.4rem;float:left;line-height:.8;
+  margin:.05em .1em -.05em 0;color:var(--rust);
+}
+.feature-body p em{font-style:italic;color:var(--rust-dim)}
+.pull{
+  break-inside:avoid;
+  font-family:'Bodoni Moda',serif;font-style:italic;font-weight:300;
+  font-size:1.5rem;line-height:1.3;
+  border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  padding:24px 0;margin:24px 0;
+}
+/* PORTFOLIO GRID */
+.portfolio{padding:120px 0;background:var(--ink);color:var(--paper)}
+.portfolio-head{
+  max-width:1400px;margin:0 auto 80px;padding:0 32px;
+  display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:end;
+  border-bottom:1px solid rgba(243,237,228,.3);padding-bottom:40px;
+}
+.portfolio-head .num{font-family:'Bodoni Moda',serif;font-size:6rem;font-weight:300;line-height:.8;color:var(--rust);font-style:italic}
+.portfolio-head h2{font-family:'Bodoni Moda',serif;font-weight:300;font-size:clamp(48px,6vw,90px);line-height:.95;letter-spacing:-.02em}
+.portfolio-head h2 em{font-style:italic}
+.portfolio-head .meta{font-family:'Bodoni Moda',serif;font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;text-align:right;line-height:1.7}
+.port-grid{
+  max-width:1400px;margin:0 auto;padding:0 32px;
+  display:grid;grid-template-columns:repeat(12,1fr);gap:28px;
+}
+.port-item{position:relative;overflow:hidden}
+.port-img{aspect-ratio:1/1;overflow:hidden;background:#222}
+.port-img img{width:100%;height:100%;object-fit:cover;transition:transform 1s ease,filter 1s ease;filter:grayscale(.05) contrast(1.05)}
+.port-item:hover .port-img img{transform:scale(1.05);filter:none}
+.port-cap{padding-top:14px;display:flex;justify-content:space-between;gap:16px;border-top:1px solid rgba(243,237,228,.3);margin-top:14px;padding:14px 0 0}
+.port-cap h3{font-family:'Bodoni Moda',serif;font-weight:400;font-size:.96rem;line-height:1.3}
+.port-cap em{font-style:italic;color:rgba(243,237,228,.6);font-size:.86rem;display:block;margin-top:2px}
+.port-cap .price{font-family:'Bodoni Moda',serif;font-weight:500;color:var(--rust);font-size:.96rem;white-space:nowrap;font-variant-numeric:lining-nums}
+.p1{grid-column:1/span 5;aspect-ratio:auto}
+.p1 .port-img{aspect-ratio:5/6}
+.p2{grid-column:7/span 6;margin-top:80px}
+.p2 .port-img{aspect-ratio:6/5}
+.p3{grid-column:1/span 4;margin-top:40px}
+.p3 .port-img{aspect-ratio:4/5}
+.p4{grid-column:6/span 4}
+.p4 .port-img{aspect-ratio:4/5}
+.p5{grid-column:10/span 3;margin-top:60px}
+.p5 .port-img{aspect-ratio:3/4}
+/* CHEF SPREAD */
+.chef-spread{max-width:1400px;margin:0 auto;padding:140px 32px;display:grid;grid-template-columns:1.3fr 1fr;gap:80px;align-items:center}
+.chef-img{aspect-ratio:4/5;overflow:hidden;background:var(--warm);position:relative}
+.chef-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(.15) contrast(1.05)}
+.chef-img-tag{position:absolute;top:14px;left:14px;background:var(--paper);padding:8px 14px;font-family:'Bodoni Moda',serif;font-size:.66rem;letter-spacing:.32em;text-transform:uppercase;border:1px solid var(--ink)}
+.chef-text .label{margin-bottom:24px;color:var(--rust)}
+.chef-text h2{font-family:'Bodoni Moda',serif;font-weight:300;font-size:clamp(44px,5.5vw,80px);line-height:.95;margin-bottom:12px}
+.chef-text h2 em{font-style:italic;color:var(--rust)}
+.chef-text .role{font-family:'Italiana',serif;font-size:1.4rem;color:var(--ink);margin-bottom:32px}
+.chef-text p{font-size:1.08rem;margin-bottom:1.2em;max-width:48ch}
+.chef-text p em{font-style:italic;color:var(--rust-dim)}
+.chef-text .sig{display:inline-block;margin-top:16px;padding-top:18px;border-top:1px solid var(--ink);font-family:'Bodoni Moda',serif;font-style:italic;font-size:.92rem;letter-spacing:.06em}
+/* RESERVE */
+.reserve{
+  background:var(--rust);color:var(--paper);padding:140px 32px;text-align:center;position:relative;overflow:hidden;
+}
+.reserve::before{
+  content:"SALVAJE · SALVAJE · SALVAJE · SALVAJE · SALVAJE · ";
+  position:absolute;top:30px;left:0;right:0;white-space:nowrap;
+  font-family:'Bodoni Moda',serif;font-style:italic;font-weight:300;
+  font-size:6rem;letter-spacing:.04em;opacity:.18;color:var(--paper);
+  pointer-events:none;
+}
+.reserve-inner{position:relative;max-width:780px;margin:0 auto}
+.reserve .label{margin-bottom:32px;color:var(--paper);opacity:.85}
+.reserve h2{font-family:'Bodoni Moda',serif;font-weight:300;font-style:italic;font-size:clamp(48px,7vw,110px);line-height:.95;margin-bottom:32px}
+.reserve p{font-family:'Italiana',serif;font-size:1.3rem;line-height:1.4;max-width:42ch;margin:0 auto 48px}
+.btn-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn{
+  font-family:'Bodoni Moda',serif;font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;font-weight:500;
+  padding:18px 32px;border:1px solid var(--paper);color:var(--paper);transition:all .25s;
+}
+.btn:hover{background:var(--paper);color:var(--rust)}
+.btn-fill{background:var(--paper);color:var(--rust)}
+.btn-fill:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+/* FOOTER */
+footer{background:var(--ink);color:var(--paper);padding:80px 32px 32px}
+.foot-inner{max-width:1400px;margin:0 auto}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-bottom:48px;border-bottom:1px solid rgba(243,237,228,.2)}
+.foot-brand h3{font-family:'Bodoni Moda',serif;font-weight:300;font-style:italic;font-size:3rem;line-height:1}
+.foot-brand p{font-family:'Bodoni Moda',serif;font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;margin-top:8px;opacity:.7}
+footer h5{font-family:'Bodoni Moda',serif;font-weight:500;font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;margin-bottom:16px;color:var(--rust)}
+footer p,footer a{font-size:.92rem;line-height:1.7;display:block;opacity:.85}
+.foot-bot{padding-top:24px;display:flex;justify-content:space-between;font-family:'Bodoni Moda',serif;font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;opacity:.6}
+@media (max-width:900px){
+  .head-inner{grid-template-columns:1fr auto;gap:16px;padding:14px 20px}
+  .issue{display:none}
+  nav.sub{flex-wrap:wrap;gap:20px;padding:8px 20px;font-size:.66rem}
+  .cover,.feature,.chef-spread{grid-template-columns:1fr;gap:40px;padding:60px 20px}
+  .feature-body{column-count:1}
+  .feature-side{position:static}
+  .portfolio-head{grid-template-columns:1fr;gap:24px;padding:0 20px 32px}
+  .port-grid{grid-template-columns:1fr;padding:0 20px;gap:48px}
+  .p1,.p2,.p3,.p4,.p5{grid-column:auto;margin-top:0}
+  .p1 .port-img,.p2 .port-img,.p3 .port-img,.p4 .port-img,.p5 .port-img{aspect-ratio:4/5}
+  .port-cap{flex-direction:column;align-items:flex-start;gap:6px}
+  .port-cap .price{font-size:1.1rem}
+  .reserve,footer{padding-left:20px;padding-right:20px}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .foot-bot{flex-direction:column;gap:12px}
+  .strip{flex-wrap:wrap;gap:6px;font-size:.55rem;letter-spacing:.12em;padding:10px 20px;justify-content:flex-start;line-height:1.5}
+  .strip span{flex-basis:100%}
+  nav.sub{gap:12px;font-size:.6rem;letter-spacing:.18em;padding:8px 14px}
+  .brand{font-size:1.25rem;letter-spacing:.06em}
+  .head-right{gap:10px}
+  .head-right a{font-size:.62rem;letter-spacing:.14em}
+  .head-right a.book{padding:7px 11px}
+  .cover-headline h1{font-size:64px}
+  .feature-body p{font-size:1rem;text-align:left;hyphens:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-inner">
+    <div class="issue">N.º 01 · Primavera <em>MMXXVI</em></div>
+    <div class="brand">SALVAJE</div>
+    <div class="head-right">
+      <a href="menu.html">La Carta</a>
+      <a href="#booking" class="book">Reservar</a>
+    </div>
+  </div>
+  <nav class="sub">
+    <a href="#story">Manifiesto</a>
+    <a href="menu.html">Carta</a>
+    <a href="#chef">El Chef</a>
+    <a href="#portfolio">Galería</a>
+    <a href="#booking">Contacto</a>
+  </nav>
+</header>
+
+<!-- COVER -->
+<section class="cover">
+  <aside class="cover-meta">
+    <div class="cover-no bodoni">N.º<br>01</div>
+    <div class="label">Editorial · Issue 01</div>
+    <blockquote>"Volver a la raíz. A la montaña, al bosque, al territorio."</blockquote>
+    <cite>— Iban Martínez, Chef</cite>
+  </aside>
+  <div class="cover-headline">
+    <h1>Cocina<br>de <strong>caza</strong>.</h1>
+    <div class="deck">Una conversación entre el bosque, el fuego y la mesa. Desde Gandesa, D.O. Terra Alta.</div>
+    <div class="cover-img">
+      <img src="../assets/dishes/F3803F9E-C436-49CA-A316-F6BC8F720E3A_1_105_c.jpeg" alt="Plato firma">
+      <span class="cover-img-cap">Foto · Salvaje 2026</span>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <span><span class="pulse">●</span> En carta esta semana</span>
+  <span>Cabirol · Perdiu · Bolets de bosc · Garnatxa Negra</span>
+  <span>Gandesa · 43780</span>
+</div>
+
+<!-- FEATURE -->
+<section class="feature" id="story">
+  <aside class="feature-side">
+    <div class="label">El manifiesto · 01</div>
+    <h2>Volver<br>a la <em>raíz.</em></h2>
+    <div class="byline">por Iban Martínez<br>Gandesa</div>
+  </aside>
+  <article class="feature-body">
+    <p>Una cocina diferente en Gandesa.</p>
+    <p>Hubo un tiempo en que mi cocina brillaba entre manteles blancos y fuegos perfectos, aquel tiempo me dejó una trayectoria que nunca olvidaré. Pero llega un momento en que uno quiere <em>volver a la raíz</em>.</p>
+    <p>A la <em>montaña</em>. Al <em>fuego directo</em>. A la carne que se cría en el monte y a la carne salvaje. A las verduras que saben a estación.</p>
+    <div class="pull">"Salvaje no es una renuncia. Es un <em>regreso</em>."</div>
+    <p>Aquí no cocino para guías ni para flashes. Cocino para quien busca lo verdadero. Producto honesto, de temporada, cazado o cultivado cerca. Sin máscaras, sin trampas, sin menú degustación.</p>
+    <p>Solo el sabor. Solo la tierra. Solo el momento.</p>
+    <p style="text-align:right;font-family:'Italiana',serif;font-size:1.5rem;line-height:1.35;margin-top:32px;break-inside:avoid">Bienvenidos a Gandesa.<br>Bienvenidos a Salvaje.</p>
+    <p style="text-align:right;font-family:'Bodoni Moda',serif;font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;margin-top:16px">— Iban Martínez</p>
+  </article>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio" id="portfolio">
+  <div class="portfolio-head">
+    <span class="num bodoni">02</span>
+    <h2>Platos<br><em>que hablan del territorio.</em></h2>
+    <div class="meta">Selección<br>Primavera<br>MMXXVI</div>
+  </div>
+  <div class="port-grid">
+    <article class="port-item p1">
+      <div class="port-img"><img src="../assets/dishes/1D64B2FF-4F53-4B52-8E22-BE0556D0A364_1_105_c.jpeg" alt=""></div>
+      <div class="port-cap"><div><h3>Tournedó de cabirol</h3><em>Parmentier de patata trufada</em></div><span class="price">22,50€</span></div>
+    </article>
+    <article class="port-item p2">
+      <div class="port-img"><img src="../assets/dishes/DE0F4AAD-C6FA-4578-B293-539ABD9B16B1_1_105_c.jpeg" alt=""></div>
+      <div class="port-cap"><div><h3>Mandonguilles de cabirol</h3><em>Castañas, rebozuelos, garnatxa negra</em></div><span class="price">19,50€</span></div>
+    </article>
+    <article class="port-item p3">
+      <div class="port-img"><img src="../assets/dishes/727D5F09-9EE5-4833-8DCA-41802F69E934_1_105_c.jpeg" alt=""></div>
+      <div class="port-cap"><div><h3>Steak tàrtar Pallars</h3><em>Vedella autóctona</em></div><span class="price">19,00€</span></div>
+    </article>
+    <article class="port-item p4">
+      <div class="port-img"><img src="../assets/dishes/8063DD0C-46C2-4F9F-BFE8-04BAA0BF1885_1_105_c.jpeg" alt=""></div>
+      <div class="port-cap"><div><h3>Calamars de potera</h3><em>Farcits de la casa</em></div><span class="price">20,50€</span></div>
+    </article>
+    <article class="port-item p5">
+      <div class="port-img"><img src="../assets/dishes/F3BEFFDA-5D5E-4679-95BD-336FACFB16EE_1_105_c.jpeg" alt=""></div>
+      <div class="port-cap"><div><h3>Suquet de rap</h3><em>Y gambas</em></div><span class="price">22,50€</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- CHEF -->
+<section class="chef-spread" id="chef">
+  <div class="chef-img">
+    <span class="chef-img-tag">Retrato · 01</span>
+    <img src="../assets/team/69FA4E2B-7CC5-4FB8-8071-E5CD45039E69.png" alt="Iban Martínez">
+  </div>
+  <div class="chef-text">
+    <div class="label">Conversación con el chef</div>
+    <h2>Iban<br>Martínez<em>.</em></h2>
+    <div class="role">— Cocina · Memoria · Territorio</div>
+    <p>Iban se formó en cocinas del Pirineu y la costa catalana antes de volver a Gandesa. Aquí, con su equipo, ha construido una propuesta que <em>no es regional ni de autor</em>: es las dos cosas a la vez.</p>
+    <p>"Cuino lo que el bosque me da. La técnica está al servicio del producto, nunca al revés. Si la perdiu llega ese día, hay perdiu en carta. Si no, no."</p>
+    <span class="sig">— Iban M.</span>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="reserve" id="booking">
+  <div class="reserve-inner">
+    <div class="label">Reservas — 03</div>
+    <h2>A la mesa.</h2>
+    <p>Sesenta plazas. Dos salas y barra. De miércoles a domingo. Recomendamos reservar con antelación los fines de semana.</p>
+    <div class="btn-row">
+      <a class="btn btn-fill" href="../reservar.html">Reservar mesa</a>
+      <a class="btn" href="#">Octotable</a>
+      <a class="btn" href="tel:+34646583444">+34 646 58 34 44</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <h3 class="bodoni"><em>Salvaje.</em></h3>
+        <p>Cocina de caza · Gandesa</p>
+      </div>
+      <div>
+        <h5>Dirección</h5>
+        <p>C/ Sant Miquel, 68<br>43780 Gandesa<br>Tarragona</p>
+      </div>
+      <div>
+        <h5>Horario</h5>
+        <p>Mié — Dom<br>13:00 — 16:00<br>20:30 — 23:00</p>
+      </div>
+      <div>
+        <h5>Contacto</h5>
+        <a href="tel:+34646583444">+34 646 58 34 44</a>
+        <a href="mailto:Saraauba@hotmail.com">Saraauba@hotmail.com</a>
+        <a href="#">Instagram</a>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© MMXXVI Salvaje</span>
+      <span>Issue 01 · Primavera</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

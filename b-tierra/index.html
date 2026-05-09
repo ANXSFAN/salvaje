@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salvaje · Cocina de caza · Iban Martínez · Gandesa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=Lora:ital,wght@0,400..600;1,400..600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1714;
+  --bone:#f5efe2;
+  --paper:#ece1c9;
+  --sienna:#b3552c;
+  --rust:#8a3a17;
+  --wheat:#d9c39a;
+  --moss:#6b7858;
+  --line:rgba(26,23,20,.18);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{overflow-x:hidden;max-width:100vw}
+body{
+  font-family:'Lora',Georgia,serif;
+  font-size:16px;
+  line-height:1.65;
+  color:var(--ink);
+  background:var(--bone);
+  background-image:
+    radial-gradient(at 12% 8%,rgba(217,195,154,.45),transparent 38%),
+    radial-gradient(at 88% 92%,rgba(179,85,44,.10),transparent 42%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 0.10  0 0 0 0 0.09  0 0 0 0 0.08  0 0 0 0.10 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.script{font-family:'Caveat',cursive;font-weight:500}
+.serif{font-family:'Fraunces',serif}
+.tag{font-family:'Fraunces',serif;font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;font-weight:500}
+.rule{height:1px;background:var(--line);border:0;margin:0}
+/* ───── HEADER ───── */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:grid;grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  padding:18px 36px;
+  background:linear-gradient(to bottom,rgba(245,239,226,.92),rgba(245,239,226,.6) 70%,transparent);
+  backdrop-filter:blur(6px);
+}
+header nav{display:flex;gap:28px}
+header nav a{font-family:'Fraunces',serif;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;opacity:.7;transition:opacity .25s}
+header nav a:hover{opacity:1}
+.brand{font-family:'Fraunces',serif;font-weight:700;font-size:1.35rem;letter-spacing:.18em;text-align:center;color:var(--ink)}
+.brand small{display:block;font-size:.55rem;letter-spacing:.4em;font-weight:400;opacity:.65;margin-top:2px}
+.cta{
+  justify-self:end;
+  font-family:'Fraunces',serif;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;
+  border:1px solid var(--ink);padding:11px 22px;border-radius:99px;
+  transition:all .3s ease;
+}
+.cta:hover{background:var(--ink);color:var(--bone)}
+/* ───── HERO ───── */
+.hero{
+  position:relative;min-height:100vh;
+  display:grid;grid-template-rows:1fr auto;
+  padding:120px 36px 48px;
+  overflow:hidden;
+}
+.hero-img{
+  position:absolute;inset:0;
+  background-image:url("../assets/ambient/3864F8DC-3E85-4CEA-86C0-6F86F16ECE34_1_105_c.jpeg");
+  background-size:cover;background-position:center;
+  filter:saturate(.85) contrast(1.05);
+}
+.hero-img::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(245,239,226,.05) 0%,rgba(245,239,226,.45) 60%,rgba(245,239,226,.92) 100%),
+             linear-gradient(90deg,rgba(26,23,20,.4),rgba(26,23,20,.05));
+}
+.hero-content{position:relative;z-index:2;max-width:1280px;margin:0 auto;width:100%;align-self:end;padding-bottom:80px}
+.hero-tag{color:var(--bone);text-shadow:0 1px 12px rgba(0,0,0,.5);margin-bottom:24px}
+.hero-script{
+  font-family:'Caveat',cursive;font-weight:500;
+  font-size:clamp(72px,11vw,180px);line-height:.9;
+  color:var(--bone);text-shadow:0 4px 30px rgba(0,0,0,.45);
+  margin-bottom:8px;
+}
+.hero-title{
+  font-family:'Fraunces',serif;font-weight:300;
+  font-size:clamp(20px,2.4vw,34px);
+  letter-spacing:.42em;text-transform:uppercase;
+  color:var(--bone);text-shadow:0 2px 10px rgba(0,0,0,.5);
+}
+.hero-meta{
+  position:relative;z-index:2;
+  display:flex;justify-content:space-between;align-items:flex-end;
+  color:var(--bone);
+  font-family:'Fraunces',serif;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;
+  border-top:1px solid rgba(245,239,226,.45);
+  padding-top:18px;max-width:1280px;margin:0 auto;width:100%;
+}
+.hero-meta span{opacity:.85}
+.scroll{font-family:'Caveat',cursive;font-size:1.1rem;letter-spacing:0;text-transform:none;opacity:.85}
+/* ───── INTRO ───── */
+.intro{
+  padding:140px 36px;
+  max-width:1280px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1.2fr;gap:80px;
+  position:relative;overflow:hidden;
+}
+.intro-left .tag{margin-bottom:36px;color:var(--rust)}
+.intro-left h2{
+  font-family:'Fraunces',serif;font-weight:300;
+  font-size:clamp(40px,5.5vw,82px);
+  line-height:.95;letter-spacing:-.02em;
+  margin-bottom:24px;
+}
+.intro-left h2 em{font-style:italic;color:var(--sienna);font-weight:400}
+.intro-left .signoff{
+  font-family:'Caveat',cursive;font-size:1.6rem;color:var(--moss);margin-top:32px;
+}
+.intro-right p{font-size:1.06rem;margin-bottom:1.4em;max-width:48ch}
+.intro-right p:first-child::first-letter{
+  font-family:'Fraunces',serif;font-weight:400;
+  font-size:5.5rem;float:left;line-height:.85;
+  margin:.05em .12em -.05em 0;color:var(--sienna);
+}
+.intro-right p em{font-style:italic;color:var(--rust)}
+.boar-wm{
+  position:absolute;right:-40px;bottom:-40px;width:240px;opacity:.08;pointer-events:none;
+}
+/* ───── SIGNATURE ───── */
+.signature{padding:120px 36px;background:var(--paper);position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sig-head{max-width:1280px;margin:0 auto 80px;display:flex;justify-content:space-between;align-items:flex-end;gap:60px;flex-wrap:wrap}
+.sig-head h3{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(36px,4.8vw,68px);line-height:1;letter-spacing:-.01em}
+.sig-head .script{font-size:2.2rem;color:var(--sienna);transform:rotate(-4deg);display:inline-block}
+.sig-head p{max-width:32ch;color:var(--ink);opacity:.78}
+.sig-grid{
+  max-width:1280px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(12,1fr);gap:96px 32px;
+}
+.dish{position:relative}
+.dish-img{aspect-ratio:4/5;overflow:hidden;background:var(--ink)}
+.dish-img img{width:100%;height:100%;object-fit:cover;transition:transform .9s ease,filter .9s ease;filter:saturate(.92)}
+.dish:hover .dish-img img{transform:scale(1.04);filter:saturate(1.05)}
+.dish-cap{padding-top:18px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:baseline}
+.dish-cap h4{font-family:'Fraunces',serif;font-weight:400;font-size:1.12rem;line-height:1.3;letter-spacing:-.005em}
+.dish-cap em{font-style:italic;color:var(--rust);font-weight:400}
+.dish-cap .price{font-family:'Fraunces',serif;font-weight:500;font-size:1rem;color:var(--sienna);white-space:nowrap}
+.dish-cap p{font-size:.86rem;opacity:.7;grid-column:1/-1;margin-top:6px;line-height:1.5}
+.d1{grid-column:1/span 5}
+.d2{grid-column:7/span 6;margin-top:80px}
+.d3{grid-column:2/span 5}
+.d4{grid-column:8/span 5;margin-top:64px}
+/* ───── CHEF ───── */
+.chef{padding:140px 36px;display:grid;grid-template-columns:1fr 1fr;gap:80px;max-width:1280px;margin:0 auto;align-items:center}
+.chef-img{aspect-ratio:4/5;overflow:hidden;background:var(--paper);position:relative}
+.chef-img img{width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.02)}
+.chef-img::after{content:"";position:absolute;inset:14px;border:1px solid rgba(245,239,226,.5);pointer-events:none}
+.chef-text .tag{color:var(--rust);margin-bottom:24px}
+.chef-text h3{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(36px,4.5vw,64px);line-height:1.02;margin-bottom:8px}
+.chef-text .name{font-family:'Caveat',cursive;font-size:2.4rem;color:var(--sienna);margin-bottom:32px}
+.chef-text blockquote{
+  font-family:'Fraunces',serif;font-weight:300;font-style:italic;
+  font-size:1.4rem;line-height:1.45;color:var(--ink);
+  border-left:2px solid var(--sienna);padding:8px 0 8px 28px;margin-bottom:32px;
+}
+.chef-text p{font-size:1rem;margin-bottom:1em;max-width:50ch}
+/* ───── GALLERY STRIP ───── */
+.gallery{padding:0 0 120px;overflow:hidden}
+.gal-head{max-width:1280px;margin:0 auto 48px;padding:0 36px;display:flex;justify-content:space-between;align-items:baseline}
+.gal-head h3{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(28px,3.5vw,48px)}
+.gal-track{display:flex;gap:18px;padding:0 36px;animation:slide 70s linear infinite;width:max-content}
+.gal-track:hover{animation-play-state:paused}
+.gal-track img{width:380px;height:480px;object-fit:cover;flex-shrink:0;filter:saturate(.92)}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* ───── BOOKING CTA ───── */
+.booking{
+  padding:140px 36px;text-align:center;
+  background:var(--ink);color:var(--bone);position:relative;overflow:hidden;
+}
+.booking::before{
+  content:"";position:absolute;inset:0;
+  background-image:url("../assets/ambient/2281E848-BD37-4714-8CF0-B511A9C24194_1_105_c.jpeg");
+  background-size:cover;background-position:center;opacity:.15;filter:saturate(.6);
+}
+.booking-inner{position:relative;z-index:2;max-width:780px;margin:0 auto}
+.booking .tag{color:var(--wheat);margin-bottom:32px}
+.booking h2{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(40px,6vw,90px);line-height:1;margin-bottom:24px}
+.booking .script{font-size:clamp(64px,10vw,140px);color:var(--sienna);line-height:.85;display:block;margin:18px 0}
+.booking p{font-family:'Fraunces',serif;font-weight:300;font-size:1.15rem;letter-spacing:.04em;max-width:48ch;margin:0 auto 48px;opacity:.85}
+.btn-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn{
+  font-family:'Fraunces',serif;font-size:.85rem;letter-spacing:.22em;text-transform:uppercase;
+  padding:18px 36px;border:1px solid var(--bone);color:var(--bone);
+  transition:all .3s ease;
+}
+.btn:hover{background:var(--bone);color:var(--ink)}
+.btn-primary{background:var(--sienna);border-color:var(--sienna)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--bone)}
+/* ───── FOOTER ───── */
+footer{padding:80px 36px 48px;background:var(--paper);border-top:1px solid var(--line)}
+.foot-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px}
+.foot-brand .script{font-size:2.6rem;color:var(--sienna);line-height:1}
+.foot-brand p{font-family:'Fraunces',serif;letter-spacing:.18em;font-size:.8rem;text-transform:uppercase;margin-top:8px;opacity:.7}
+footer h5{font-family:'Fraunces',serif;font-weight:500;font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;margin-bottom:16px;color:var(--rust)}
+footer p,footer a{font-size:.92rem;line-height:1.7;display:block}
+footer a:hover{color:var(--sienna)}
+.foot-bot{max-width:1280px;margin:64px auto 0;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:.78rem;opacity:.6;letter-spacing:.04em}
+@media (max-width:900px){
+  header{grid-template-columns:auto 1fr auto;padding:14px 20px}
+  header nav{display:none}
+  .hero,.intro,.signature,.chef,.booking,footer{padding-left:20px;padding-right:20px}
+  .intro,.chef{grid-template-columns:1fr;gap:48px;padding-top:80px;padding-bottom:80px}
+  .sig-grid{display:flex;flex-direction:column;gap:48px}
+  .d1,.d2,.d3,.d4{grid-column:auto;margin-top:0}
+  .dish-cap{grid-template-columns:1fr;gap:4px}
+  .dish-cap .price{font-size:1.1rem;color:var(--sienna)}
+  .gal-track img{width:240px;height:300px}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .foot-bot{flex-direction:column;gap:8px}
+  .hero-meta{flex-direction:column;align-items:flex-start;gap:8px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#story">Història</a>
+    <a href="menu.html">Carta</a>
+    <a href="#chef">Iban</a>
+    <a href="#contact">Contacte</a>
+  </nav>
+  <div class="brand">SALVAJE<small>Iban Martínez</small></div>
+  <a class="cta" href="#booking">Reservar</a>
+</header>
+
+<!-- ───── HERO ───── -->
+<section class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-content">
+    <div class="hero-tag tag">Cocina de caza · Gandesa · D.O. Terra Alta</div>
+    <h1 class="hero-script">Fuego<br>&amp; Tierra</h1>
+    <div class="hero-title">— Cocina de caza —</div>
+  </div>
+  <div class="hero-meta">
+    <span>Est. 2018 · Gandesa</span>
+    <span class="scroll">— desplaça avall —</span>
+    <span>C/ Sant Miquel 68</span>
+  </div>
+</section>
+
+<!-- ───── INTRO ───── -->
+<section class="intro" id="story">
+  <svg class="boar-wm" viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg">
+    <path fill="none" stroke="#1a1714" stroke-width="1.4" stroke-linecap="round" d="M20,90 Q30,55 65,50 Q80,30 110,35 Q140,30 165,55 Q180,65 175,85 L185,90 L182,98 L170,95 Q160,110 130,112 L130,120 L120,120 L118,112 Q90,114 70,108 L65,118 L55,118 L55,108 Q35,100 20,90 Z M148,55 L155,45 M155,45 L162,52 M50,75 Q47,72 45,75 M148,80 Q145,82 145,86"/>
+  </svg>
+  <div class="intro-left">
+    <div class="tag">El manifest · 01</div>
+    <h2>Tornar a <em>l'arrel.</em><br>A la <em>muntanya.</em></h2>
+    <div class="signoff">— Iban Martínez</div>
+  </div>
+  <div class="intro-right">
+    <p>Una cocina diferente en Gandesa.</p>
+    <p>Hubo un tiempo en que mi cocina brillaba entre manteles blancos y fuegos perfectos, aquel tiempo me dejó una trayectoria que nunca olvidaré. Pero llega un momento en que uno quiere <em>volver a la raíz</em>.</p>
+    <p>A la <em>montaña</em>. Al <em>fuego directo</em>. A la carne que se cría en el monte y a la carne salvaje. A las verduras que saben a estación.</p>
+    <p style="font-family:'Caveat',cursive;font-size:2.2rem;color:var(--sienna);line-height:1.15;margin:24px 0;font-weight:500;max-width:none">Salvaje no es una renuncia. Es un regreso.</p>
+    <p>Aquí no cocino para guías ni para flashes. Cocino para quien busca lo verdadero. Producto honesto, de temporada, cazado o cultivado cerca. Sin máscaras, sin trampas, sin menú degustación.</p>
+    <p><em>Solo el sabor. Solo la tierra. Solo el momento.</em></p>
+    <p style="font-family:'Caveat',cursive;font-size:2rem;color:var(--moss);line-height:1.15;margin-top:24px;font-weight:500;max-width:none">Bienvenidos a Gandesa.<br>Bienvenidos a Salvaje.</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ───── SIGNATURE ───── -->
+<section class="signature">
+  <div class="sig-head">
+    <div>
+      <span class="script">Carta destacada</span>
+      <h3>Plats de la temporada</h3>
+    </div>
+    <p>Una selecció de la nostra carta actual. La veritat completa, al menú.</p>
+  </div>
+  <div class="sig-grid">
+    <article class="dish d1">
+      <div class="dish-img"><img src="../assets/dishes/1D64B2FF-4F53-4B52-8E22-BE0556D0A364_1_105_c.jpeg" alt="Tournedó de cabirol"></div>
+      <div class="dish-cap">
+        <h4>Tournedó de cabirol<br><em>Tournedó de corzo</em></h4>
+        <span class="price">22,50€</span>
+        <p>Parmentier de patata trufada, salsa fricandó.</p>
+      </div>
+    </article>
+    <article class="dish d2">
+      <div class="dish-img"><img src="../assets/dishes/DE0F4AAD-C6FA-4578-B293-539ABD9B16B1_1_105_c.jpeg" alt="Mandonguilles de cabirol"></div>
+      <div class="dish-cap">
+        <h4>Mandonguilles de cabirol<br><em>Albóndigas de corzo</em></h4>
+        <span class="price">19,50€</span>
+        <p>Castanyes, rossinyols, salsa de garnatxa negra.</p>
+      </div>
+    </article>
+    <article class="dish d3">
+      <div class="dish-img"><img src="../assets/dishes/F3803F9E-C436-49CA-A316-F6BC8F720E3A_1_105_c.jpeg" alt="Steak tàrtar"></div>
+      <div class="dish-cap">
+        <h4>Steak tàrtar<br><em>de vedella del Pallars</em></h4>
+        <span class="price">19,00€</span>
+        <p>Carn de vedella autòctona del Pallars.</p>
+      </div>
+    </article>
+    <article class="dish d4">
+      <div class="dish-img"><img src="../assets/dishes/ED716816-2659-49FF-810D-3ECE52AC6421_1_105_c.jpeg" alt="Xuleta de vaca madurada"></div>
+      <div class="dish-cap">
+        <h4>Xuleta madurada 60 dies<br><em>Chuleta de vaca madurada</em></h4>
+        <span class="price">65,00€</span>
+        <p>A la pedra · 1kg aprox · per compartir.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ───── CHEF ───── -->
+<section class="chef" id="chef">
+  <div class="chef-img"><img src="../assets/team/69FA4E2B-7CC5-4FB8-8071-E5CD45039E69.png" alt="Iban Martínez"></div>
+  <div class="chef-text">
+    <div class="tag">El xef · 02</div>
+    <h3>Iban<br>Martínez</h3>
+    <div class="name">— a la muntanya, al bosc —</div>
+    <blockquote>"Cuino el que el bosc em dóna. La resta és paciència, foc i memòria."</blockquote>
+    <p>Format en cuines del Pirineu i la costa catalana, Iban va tornar a Gandesa amb una idea clara: convertir la caça en alta cuina sense perdre l'essència del territori.</p>
+    <p>Cada plat de Salvaje és una conversa entre el productor — caçador, pastor, vinyater — i la cuina. El resultat: una carta viva, profundament arrelada a la Terra Alta.</p>
+  </div>
+</section>
+
+<!-- ───── GALLERY ───── -->
+<section class="gallery">
+  <div class="gal-head">
+    <h3>El moment</h3>
+    <span class="script" style="font-size:1.6rem;color:var(--sienna)">— a la taula</span>
+  </div>
+  <div class="gal-track">
+    <img src="../assets/dishes/727D5F09-9EE5-4833-8DCA-41802F69E934_1_105_c.jpeg" alt="">
+    <img src="../assets/dishes/8063DD0C-46C2-4F9F-BFE8-04BAA0BF1885_1_105_c.jpeg" alt="">
+    <img src="../assets/dishes/F3BEFFDA-5D5E-4679-95BD-336FACFB16EE_1_105_c.jpeg" alt="">
+    <img src="../assets/dishes/DDEF5716-97F1-4985-9085-0B32686E4A6B_1_105_c.jpeg" alt="">
+    <img src="../assets/dishes/B7DCD0C2-4EC7-4A15-ADDD-89AFA88431EE_1_105_c.jpeg" alt="">
+    <img src="../assets/dishes/E5C1EDBB-D1DC-401C-9327-B5655681F579_1_105_c.jpeg" alt="">
+    <img src="../assets/dishes/0EFB77C5-43BA-445A-B9C5-42D014F460C3_1_105_c.jpeg" alt="">
+    <img src="../assets/dishes/E9E6BE3B-144E-4166-93FA-7C288D8E42C9_1_105_c.jpeg" alt="">
+    <!-- duplicated for seamless loop -->
+    <img src="../assets/dishes/727D5F09-9EE5-4833-8DCA-41802F69E934_1_105_c.jpeg" alt="">
+    <img src="../assets/dishes/8063DD0C-46C2-4F9F-BFE8-04BAA0BF1885_1_105_c.jpeg" alt="">
+    <img src="../assets/dishes/F3BEFFDA-5D5E-4679-95BD-336FACFB16EE_1_105_c.jpeg" alt="">
+    <img src="../assets/dishes/DDEF5716-97F1-4985-9085-0B32686E4A6B_1_105_c.jpeg" alt="">
+    <img src="../assets/dishes/B7DCD0C2-4EC7-4A15-ADDD-89AFA88431EE_1_105_c.jpeg" alt="">
+    <img src="../assets/dishes/E5C1EDBB-D1DC-401C-9327-B5655681F579_1_105_c.jpeg" alt="">
+    <img src="../assets/dishes/0EFB77C5-43BA-445A-B9C5-42D014F460C3_1_105_c.jpeg" alt="">
+    <img src="../assets/dishes/E9E6BE3B-144E-4166-93FA-7C288D8E42C9_1_105_c.jpeg" alt="">
+  </div>
+</section>
+
+<!-- ───── BOOKING ───── -->
+<section class="booking" id="booking">
+  <div class="booking-inner">
+    <div class="tag">Reserves</div>
+    <span class="script">Vine a taula.</span>
+    <h2 style="font-size:clamp(28px,3.6vw,48px);letter-spacing:.18em;text-transform:uppercase;font-weight:300">Dimecres a Diumenge</h2>
+    <p>60 places · dues sales i barra. Recomanem reservar amb antelació, especialment caps de setmana.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="../reservar.html">Reservar taula</a>
+      <a class="btn" href="#">Octotable</a>
+      <a class="btn" href="tel:+34646583444">+34 646 58 34 44</a>
+    </div>
+  </div>
+</section>
+
+<!-- ───── FOOTER ───── -->
+<footer id="contact">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <span class="script">Salvaje</span>
+      <p>Cocina de caza · Gandesa</p>
+    </div>
+    <div>
+      <h5>Adreça</h5>
+      <p>C/ Sant Miquel, 68<br>43780 Gandesa<br>Tarragona</p>
+    </div>
+    <div>
+      <h5>Horari</h5>
+      <p>Dimecres — Diumenge<br>13:00 — 16:00<br>20:30 — 23:00</p>
+    </div>
+    <div>
+      <h5>Contacte</h5>
+      <a href="tel:+34646583444">+34 646 58 34 44</a>
+      <a href="mailto:Saraauba@hotmail.com">Saraauba@hotmail.com</a>
+      <a href="#">Instagram</a>
+    </div>
+  </div>
+  <div class="foot-bot">
+    <span>© 2026 Salvaje · Iban Martínez</span>
+    <span>Cocina de caza · Fuego &amp; Tierra</span>
+  </div>
+</footer>
+
+</body>
+</html>

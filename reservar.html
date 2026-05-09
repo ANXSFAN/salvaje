@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reservar mesa · Salvaje · Vista previa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bone:#f5efe2;
+  --ink:#1a1714;
+  --rust:#b3552c;
+  --warning-bg:#f7e8c9;
+  --warning-bd:#c9881d;
+  --line:rgba(26,23,20,.18);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  font-size:16px;line-height:1.6;color:var(--ink);background:var(--bone);
+  background-image:radial-gradient(at 20% 10%,rgba(217,195,154,.4),transparent 50%);
+  min-height:100vh;display:flex;flex-direction:column;
+  overflow-x:hidden;max-width:100vw;
+}
+a{color:inherit;text-decoration:none}
+.serif{font-family:'Fraunces',serif}
+/* NOTICE BANNER */
+.notice{
+  background:var(--warning-bg);
+  border-bottom:1px solid var(--warning-bd);
+  padding:18px 36px;text-align:center;
+  position:relative;
+}
+.notice::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:var(--warning-bd);
+}
+.notice .label{
+  font-family:'Inter',sans-serif;font-size:.62rem;letter-spacing:.36em;text-transform:uppercase;font-weight:700;
+  color:var(--warning-bd);margin-bottom:6px;
+}
+.notice p{
+  font-family:'Fraunces',serif;font-weight:400;font-size:1rem;line-height:1.5;color:var(--ink);
+  max-width:64ch;margin:0 auto;
+}
+.notice p em{font-style:italic;color:var(--rust)}
+/* HEADER */
+header{
+  padding:22px 36px;display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid var(--line);
+}
+header .brand{font-family:'Fraunces',serif;font-weight:700;font-size:1.35rem;letter-spacing:.18em;color:var(--ink);text-align:center}
+header .brand small{display:block;font-size:.55rem;letter-spacing:.4em;font-weight:400;opacity:.65;margin-top:2px}
+header .back{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:var(--rust);transition:color .25s}
+header .back:hover{color:var(--ink)}
+/* HERO */
+.hero{
+  padding:80px 36px 48px;max-width:1080px;margin:0 auto;width:100%;
+  text-align:center;
+}
+.hero .label{
+  font-family:'Inter',sans-serif;font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;font-weight:500;color:var(--rust);margin-bottom:18px;
+}
+.hero h1{
+  font-family:'Fraunces',serif;font-weight:300;
+  font-size:clamp(48px,7vw,110px);line-height:.95;letter-spacing:-.02em;
+  margin-bottom:24px;
+}
+.hero h1 em{font-style:italic;color:var(--rust)}
+.hero .deck{
+  font-family:'Fraunces',serif;font-weight:400;font-size:1.18rem;line-height:1.55;
+  max-width:48ch;margin:0 auto;color:var(--ink);
+}
+/* CONTACT GRID */
+.contact{
+  max-width:1080px;margin:32px auto 0;padding:0 36px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.card{
+  background:#fff;border:1px solid var(--line);padding:32px 26px;
+  display:flex;flex-direction:column;gap:6px;text-align:left;
+  transition:all .25s ease;
+}
+.card:hover{border-color:var(--rust);transform:translateY(-3px);box-shadow:0 16px 36px -18px rgba(0,0,0,.18)}
+.card .icon{
+  font-family:'Fraunces',serif;font-size:1.3rem;color:var(--rust);font-style:italic;font-weight:300;margin-bottom:8px;
+}
+.card h3{
+  font-family:'Inter',sans-serif;font-size:.68rem;letter-spacing:.32em;text-transform:uppercase;font-weight:600;color:var(--rust);
+}
+.card .value{
+  font-family:'Fraunces',serif;font-weight:500;font-size:1.18rem;line-height:1.3;color:var(--ink);
+}
+.card p{font-size:.88rem;color:rgba(26,23,20,.7);margin-top:4px;line-height:1.45}
+/* INFO STRIP */
+.info{
+  max-width:1080px;margin:48px auto 0;padding:32px 36px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:32px;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.info dt{font-family:'Inter',sans-serif;font-size:.66rem;letter-spacing:.32em;text-transform:uppercase;color:var(--rust);font-weight:600;margin-bottom:6px}
+.info dd{font-family:'Fraunces',serif;font-size:1.05rem;line-height:1.55;color:var(--ink)}
+.info dd em{font-style:italic;color:var(--rust)}
+.info dd a:hover{color:var(--rust)}
+/* FOOTER */
+footer{
+  margin-top:auto;padding:28px 36px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;
+  font-family:'Inter',sans-serif;font-size:.78rem;color:rgba(26,23,20,.6);
+}
+@media (max-width:700px){
+  .notice,header,.hero,.contact,.info,footer{padding-left:20px;padding-right:20px}
+  header{flex-direction:column;gap:10px;text-align:center;padding:18px 20px}
+  .hero{padding-top:48px}
+  .contact,.info{grid-template-columns:1fr;gap:12px}
+  .info{padding:24px 20px;gap:20px}
+  footer{flex-direction:column;gap:8px;text-align:center}
+  .notice p{font-size:.95rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NOTICE -->
+<div class="notice">
+  <div class="label">— Vista previa · Página marcador —</div>
+  <p>El <em>formulario online de reserva</em> se construirá en la siguiente fase del proyecto. Por ahora esta página es un marcador para mostrar la estructura — para reservar <em>hoy</em>, usa los contactos de abajo.</p>
+</div>
+
+<header>
+  <a href="index.html" class="brand">SALVAJE<small>Cocina de caza · Gandesa</small></a>
+  <a href="index.html" class="back">← Volver a las propuestas</a>
+</header>
+
+<section class="hero">
+  <div class="label">— Reservas · Salvaje —</div>
+  <h1>Reservar <em>mesa.</em></h1>
+  <p class="deck">Sesenta plazas · dos salas y barra · de miércoles a domingo. Para fines de semana, recomendamos reservar con un par de días de antelación.</p>
+</section>
+
+<section class="contact">
+  <a class="card" href="tel:+34646583444">
+    <span class="icon">— 01</span>
+    <h3>Teléfono</h3>
+    <span class="value">+34 646 58 34 44</span>
+    <p>Sara · respuesta en horario de cocina</p>
+  </a>
+  <a class="card" href="https://wa.me/34646583444" target="_blank" rel="noopener">
+    <span class="icon">— 02</span>
+    <h3>WhatsApp</h3>
+    <span class="value">+34 646 58 34 44</span>
+    <p>Lo más rápido · respuesta el mismo día</p>
+  </a>
+  <a class="card" href="#" target="_blank" rel="noopener">
+    <span class="icon">— 03</span>
+    <h3>Octotable</h3>
+    <span class="value">Reserva online</span>
+    <p>Sistema externo · 24 horas · enlace pendiente</p>
+  </a>
+</section>
+
+<dl class="info">
+  <div>
+    <dt>Dirección</dt>
+    <dd>C/ Sant Miquel, 68<br><em>43780 Gandesa, Tarragona</em></dd>
+  </div>
+  <div>
+    <dt>Horario</dt>
+    <dd>Miércoles — Domingo<br><em>13:00 — 16:00 · 20:30 — 23:00</em></dd>
+  </div>
+  <div>
+    <dt>Correo</dt>
+    <dd><a href="mailto:Saraauba@hotmail.com">Saraauba@hotmail.com</a><br><em>Sara Auba</em></dd>
+  </div>
+</dl>
+
+<footer>
+  <span>Salvaje · Cocina de caza · Gandesa</span>
+  <span>Página marcador · vista previa para selección de dirección</span>
+</footer>
+
+</body>
+</html>

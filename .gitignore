@@ -1,0 +1,25 @@
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
+
+# HEIC images (browsers can't display them, just bloat)
+*.HEIC
+*.heic
+
+# Source PDFs (not needed at runtime, just menu source material)
+*.pdf
+
+# Vercel local
+.vercel/
+
+# Node (in case)
+node_modules/
